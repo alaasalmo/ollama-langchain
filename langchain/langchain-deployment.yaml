@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: langchain
+  labels:
+    app: langchain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: langchain
+  template:
+    metadata:
+      labels:
+        app: langchain
+    spec:
+      containers:
+      - name: ollama-llm-ui
+        image: alaasalmo/langchain:0.0.0.1
+        env:
+        - name: OLLAMA_URL
+          value: "http://ollama-service-internal:11434"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "200m"
+            memory: "2Gi"
+        volumeMounts:
+        - mountPath: /app/scripts
+          name: langchain-storage
+      volumes:
+      - name: langchain-storage
+        persistentVolumeClaim:
+          claimName: langchain-pvc-claim

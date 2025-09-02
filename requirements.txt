@@ -1,0 +1,7 @@
+chromadb
+Requests
+ollama
+langchain
+langchain-community
+langchain-core
+bs4
